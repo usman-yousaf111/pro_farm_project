@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFarm - Fresh from Farm to Your Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #22c55e;
+            --accent-yellow: #fbbf24;
+            --accent-orange: #f97316;
+            --bg-cream: #fefce8;
+            --bg-light: #f0fdf4;
+            --text-dark: #1a1a1a;
+            --text-muted: #6b7280;
+            --shadow-soft: 0 4px 20px rgba(22, 163, 74, 0.1);
+            --shadow-medium: 0 8px 30px rgba(22, 163, 74, 0.15);
+            --shadow-card: 0 2px 15px rgba(0, 0, 0, 0.08);
+            --gradient-hero: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #86efac 100%);
+            --gradient-btn: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green) !important;
+            background: var(--bg-light);
+        }
+
+        .btn-cart {
+            position: relative;
+            background: var(--gradient-btn);
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            color: white;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-orange);
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary-green);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            color: var(--primary-dark);
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 20%;
+            right: 0;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 30%;
+            left: 0;
+            animation-delay: 1s;
+        }
+
+        .floating-card i {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .floating-card span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Stats */
+        .stats-section {
+            background: white;
+            padding: 3rem 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stats-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stats-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* How It Works */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .how-it-works {
+            background: var(--bg-light);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-btn);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-desc {
+            color: var(--text-muted);
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+        }
+
+        .filter-bar {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-cream) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .temp-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #3b82f6;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-tag {
+            background: var(--bg-cream);
+            color: var(--accent-orange);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .btn-add-cart {
+            background: var(--gradient-btn);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-medium);
+            color: white;
+        }
+
+        /* Farmers Section */
+        .farmers-section {
+            background: var(--bg-light);
+        }
+
+        .farmer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+        }
+
+        .farmer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .farmer-header {
+            background: var(--gradient-hero);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .farmer-avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .farmer-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .farmer-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .farmer-location {
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .farmer-specialization {
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary-green);
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .farmer-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .farmer-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .farmer-badge {
+            background: var(--bg-cream);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .farmer-badge.temp {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+        }
+
+        .contact-form-card {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-submit {
+            background: var(--gradient-btn);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            color: white;
+        }
+
+        .contact-info-card {
+            background: var(--gradient-hero);
+            padding: 2.5rem;
+            border-radius: 20px;
+            color: white;
+            height: 100%;
+        }
+
+        .contact-info-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-text h6 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info-text p {
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 300px;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Cart Offcanvas */
+        .offcanvas {
+            width: 400px !important;
+        }
+
+        .offcanvas-header {
+            background: var(--bg-light);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .offcanvas-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-qty {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-qty:hover {
+            background: var(--bg-light);
+            border-color: var(--primary-green);
+        }
+
+        .cart-item-qty {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .btn-remove {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            color: #e5e7eb;
+            margin-bottom: 1rem;
+        }
+
+        .cart-footer {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cart-total-label {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .cart-total-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .btn-checkout {
+            background: var(--gradient-btn);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            color: white;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .floating-card {
+                display: none;
+            }
+            
+            .btn-secondary-custom {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .hero-section {
+                text-align: center;
+            }
+            
+            .hero-subtitle {
+                margin: 0 auto 2rem;
+            }
+            
+            .stats-section {
+                margin-top: 0;
+            }
+            
+            .offcanvas {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-tree"></i>
+                ProFarm
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#farmers">Farmers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <button class="btn btn-cart" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="bi bi-cart3"></i>
+                    Cart
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <div class="hero-badge">
+                        <i class="bi bi-patch-check-fill"></i>
+                        Trusted by 5000+ Customers
+                    </div>
+                    <h1 class="hero-title">Fresh from Farm to Your Home</h1>
+                    <p class="hero-subtitle">Support local farmers and get the freshest produce delivered straight to your doorstep. No middlemen, just farm-fresh goodness.</p>
+                    <div>
+                        <a href="#products" class="btn btn-primary-custom">
+                            <i class="bi bi-basket2-fill"></i>
+                            Shop Now
+                        </a>
+                        <a href="#how-it-works" class="btn btn-secondary-custom">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image d-none d-lg-block">
+                    <div class="position-relative">
+                        <svg viewBox="0 0 400 400" width="100%">
+                            <circle cx="200" cy="200" r="150" fill="rgba(255,255,255,0.1)"/>
+                            <circle cx="200" cy="200" r="100" fill="rgba(255,255,255,0.1)"/>
+                            <text x="200" y="220" text-anchor="middle" font-size="120">🧺</text>
+                        </svg>
+                        <div class="floating-card card-1">
+                            <i class="bi bi-truck"></i>
+                            <span>Free Delivery</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="bi bi-shield-check"></i>
+                            <span>100% Fresh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3 fade-up">
+                    <div class="stats-card">
+                        <div class="stats-number">500+</div>
+                        <div class="stats-label">Local Farmers</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 fade-up">
+                    <div class="stats-card">
+                        <div class="stats-number">50K+</div>
+                        <div class="stats-label">Orders Delivered</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 fade-up">
+                    <div class="stats-card">
+                        <div class="stats-number">25+</div>
+                        <div class="stats-label">Cities Covered</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 fade-up">
+                    <div class="stats-card">
+                        <div class="stats-number">4.9</div>
+                        <div class="stats-label">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Getting fresh farm produce has never been easier. Just follow these simple steps.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-up">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-search"></i>
+                            <span class="step-number">1</span>
+                        </div>
+                        <h4 class="step-title">Browse Products</h4>
+                        <p class="step-desc">Explore our wide range of fresh produce from local farmers. Filter by category, city, or area.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-cart-plus"></i>
+                            <span class="step-number">2</span>
+                        </div>
+                        <h4 class="step-title">Add to Cart</h4>
+                        <p class="step-desc">Select your favorite items and add them to your cart. Adjust quantities as needed.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-house-door"></i>
+                            <span class="step-number">3</span>
+                        </div>
+                        <h4 class="step-title">Get Delivered</h4>
+                        <p class="step-desc">Sit back and relax. We'll deliver fresh produce right to your doorstep.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section products-section" id="products">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="section-title">Fresh Products</h2>
+                <p class="section-subtitle">Handpicked selection of the freshest produce from our verified farmers.</p>
+            </div>
+            
+            <!-- Filter Bar -->
+            <div class="filter-bar fade-up">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-4">
+                        <select class="form-select filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Grains">Grains</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select filter-select" id="cityFilter">
+                            <option value="">All Cities</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Multan">Multan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select filter-select" id="areaFilter">
+                            <option value="">All Areas</option>
+                            <option value="Gulberg">Gulberg</option>
+                            <option value="DHA">DHA</option>
+                            <option value="Model Town">Model Town</option>
+                            <option value="Johar Town">Johar Town</option>
+                            <option value="Clifton">Clifton</option>
+                            <option value="F-6">F-6</option>
+                            <option value="Cantt">Cantt</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row g-4" id="productsGrid">
+                <!-- Products will be rendered here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmers Section -->
+    <section class="section farmers-section" id="farmers">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="section-title">Meet Our Farmers</h2>
+                <p class="section-subtitle">The hardworking individuals behind your fresh produce.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-up">
+                    <div class="farmer-card">
+                        <div class="farmer-header">
+                            <div class="farmer-avatar">👨‍🌾</div>
+                        </div>
+                        <div class="farmer-body">
+                            <h4 class="farmer-name">Ahmed Khan</h4>
+                            <p class="farmer-location">
+                                <i class="bi bi-geo-alt"></i>
+                                Lahore, Punjab
+                            </p>
+                            <span class="farmer-specialization">Organic Vegetables</span>
+                            <div class="farmer-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                                <span class="ms-1 text-dark">4.8</span>
+                            </div>
+                            <div class="farmer-badges">
+                                <span class="farmer-badge">
+                                    <i class="bi bi-patch-check-fill text-success"></i>
+                                    Verified
+                                </span>
+                                <span class="farmer-badge temp">
+                                    <i class="bi bi-thermometer-snow"></i>
+                                    Temp Controlled
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up">
+                    <div class="farmer-card">
+                        <div class="farmer-header">
+                            <div class="farmer-avatar">👩‍🌾</div>
+                        </div>
+                        <div class="farmer-body">
+                            <h4 class="farmer-name">Fatima Bibi</h4>
+                            <p class="farmer-location">
+                                <i class="bi bi-geo-alt"></i>
+                                Multan, Punjab
+                            </p>
+                            <span class="farmer-specialization">Fresh Fruits</span>
+                            <div class="farmer-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <span class="ms-1 text-dark">5.0</span>
+                            </div>
+                            <div class="farmer-badges">
+                                <span class="farmer-badge">
+                                    <i class="bi bi-patch-check-fill text-success"></i>
+                                    Verified
+                                </span>
+                                <span class="farmer-badge temp">
+                                    <i class="bi bi-thermometer-snow"></i>
+                                    Temp Controlled
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up">
+                    <div class="farmer-card">
+                        <div class="farmer-header">
+                            <div class="farmer-avatar">👨‍🌾</div>
+                        </div>
+                        <div class="farmer-body">
+                            <h4 class="farmer-name">Muhammad Ali</h4>
+                            <p class="farmer-location">
+                                <i class="bi bi-geo-alt"></i>
+                                Islamabad, Capital
+                            </p>
+                            <span class="farmer-specialization">Dairy Products</span>
+                            <div class="farmer-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                                <span class="ms-1 text-dark">4.5</span>
+                            </div>
+                            <div class="farmer-badges">
+                                <span class="farmer-badge">
+                                    <i class="bi bi-patch-check-fill text-success"></i>
+                                    Verified
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Have questions? We'd love to hear from you. Send us a message!</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7 fade-up">
+                    <div class="contact-form-card">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="john@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">I am a</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select your role</option>
+                                        <option value="customer">Customer</option>
+                                        <option value="farmer">Farmer</option>
+                                        <option value="partner">Business Partner</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-submit">
+                                        <i class="bi bi-send me-2"></i>
+                                        Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5 fade-up">
+                    <div class="contact-info-card">
+                        <h4 class="contact-info-title">Contact Information</h4>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Owner</h6>
+                                <p>Usman Yousaf</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Location</h6>
+                                <p>Lahore, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Email</h6>
+                                <p>usmanyousaf464@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="contact-info-text">
+                                <h6>Phone</h6>
+                                <p>Not Available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <i class="bi bi-tree"></i> ProFarm
+                    </div>
+                    <p class="footer-desc">Connecting farmers directly with customers. Fresh produce, fair prices, and sustainable agriculture.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#farmers">Farmers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Categories</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Vegetables</a></li>
+                        <li><a href="#">Fruits</a></li>
+                        <li><a href="#">Dairy</a></li>
+                        <li><a href="#">Grains</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="footer-title">Follow Us</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+                        <li><a href="#"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#"><i class="bi bi-twitter-x me-2"></i>Twitter</a></li>
+                        <li><a href="#"><i class="bi bi-youtube me-2"></i>YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProFarm. All rights reserved. Made with <i class="bi bi-heart-fill text-danger"></i> in Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <i class="bi bi-cart3"></i>
+                Your Cart
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="cartBody">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span class="cart-total-label">Total Amount:</span>
+                <span class="cart-total-amount" id="cartTotal">Rs. 0</span>
+            </div>
+            <button class="btn btn-checkout" id="checkoutBtn">
+                <i class="bi bi-credit-card me-2"></i>
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Fresh Tomatoes",
+                price: 120,
+                category: "Vegetables",
+                city: "Lahore",
+                area: "Gulberg",
+                farmer: "Ahmed Khan",
+                tags: ["Organic", "Seasonal"],
+                tempControlled: true,
+                emoji: "🍅"
+            },
+            {
+                id: 2,
+                name: "Organic Spinach",
+                price: 80,
+                category: "Vegetables",
+                city: "Lahore",
+                area: "DHA",
+                farmer: "Ahmed Khan",
+                tags: ["Organic", "Fresh"],
+                tempControlled: true,
+                emoji: "🥬"
+            },
+            {
+                id: 3,
+                name: "Sweet Mangoes",
+                price: 350,
+                category: "Fruits",
+                city: "Multan",
+                area: "Cantt",
+                farmer: "Fatima Bibi",
+                tags: ["Premium", "Export Quality"],
+                tempControlled: true,
+                emoji: "🥭"
+            },
+            {
+                id: 4,
+                name: "Fresh Milk",
+                price: 180,
+                category: "Dairy",
+                city: "Islamabad",
+                area: "F-6",
+                farmer: "Muhammad Ali",
+                tags: ["Farm Fresh", "Pure"],
+                tempControlled: true,
+                emoji: "🥛"
+            },
+            {
+                id: 5,
+                name: "Red Onions",
+                price: 90,
+                category: "Vegetables",
+                city: "Lahore",
+                area: "Model Town",
+                farmer: "Ahmed Khan",
+                tags: ["Local", "Fresh"],
+                tempControlled: false,
+                emoji: "🧅"
+            },
+            {
+                id: 6,
+                name: "Basmati Rice",
+                price: 450,
+                category: "Grains",
+                city: "Lahore",
+                area: "Johar Town",
+                farmer: "Ahmed Khan",
+                tags: ["Premium", "Long Grain"],
+                tempControlled: false,
+                emoji: "🍚"
+            },
+            {
+                id: 7,
+                name: "Fresh Oranges",
+                price: 200,
+                category: "Fruits",
+                city: "Karachi",
+                area: "Clifton",
+                farmer: "Fatima Bibi",
+                tags: ["Citrus", "Vitamin C"],
+                tempControlled: true,
+                emoji: "🍊"
+            },
+            {
+                id: 8,
+                name: "Desi Eggs",
+                price: 320,
+                category: "Dairy",
+                city: "Islamabad",
+                area: "F-6",
+                farmer: "Muhammad Ali",
+                tags: ["Free Range", "Organic"],
+                tempControlled: true,
+                emoji: "🥚"
+            },
+            {
+                id: 9,
+                name: "Fresh Carrots",
+                price: 100,
+                category: "Vegetables",
+                city: "Lahore",
+                area: "Gulberg",
+                farmer: "Ahmed Khan",
+                tags: ["Organic", "Crunchy"],
+                tempControlled: false,
+                emoji: "🥕"
+            },
+            {
+                id: 10,
+                name: "Wheat Flour",
+                price: 280,
+                category: "Grains",
+                city: "Multan",
+                area: "Cantt",
+                farmer: "Muhammad Ali",
+                tags: ["Whole Wheat", "Pure"],
+                tempControlled: false,
+                emoji: "🌾"
+            },
+            {
+                id: 11,
+                name: "Fresh Apples",
+                price: 280,
+                category: "Fruits",
+                city: "Islamabad",
+                area: "F-6",
+                farmer: "Fatima Bibi",
+                tags: ["Imported", "Crispy"],
+                tempControlled: true,
+                emoji: "🍎"
+            },
+            {
+                id: 12,
+                name: "Desi Ghee",
+                price: 1800,
+                category: "Dairy",
+                city: "Lahore",
+                area: "Model Town",
+                farmer: "Muhammad Ali",
+                tags: ["Pure", "Traditional"],
+                tempControlled: false,
+                emoji: "🧈"
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const cartBody = document.getElementById('cartBody');
+        const cartFooter = document.getElementById('cartFooter');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartTotal = document.getElementById('cartTotal');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const cityFilter = document.getElementById('cityFilter');
+        const areaFilter = document.getElementById('areaFilter');
+
+        // Render Products
+        function renderProducts() {
+            const category = categoryFilter.value;
+            const city = cityFilter.value;
+            const area = areaFilter.value;
+
+            const filteredProducts = products.filter(product => {
+                return (!category || product.category === category) &&
+                       (!city || product.city === city) &&
+                       (!area || product.area === area);
+            });
+
+            productsGrid.innerHTML = filteredProducts.map(product => `
+                <div class="col-lg-3 col-md-4 col-sm-6 fade-up visible">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <span class="category-badge">${product.category}</span>
+                            ${product.tempControlled ? '<span class="temp-badge"><i class="bi bi-thermometer-snow"></i> Temp Controlled</span>' : ''}
+                            <span style="font-size: 5rem;">${product.emoji}</span>
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">${product.name}</h5>
+                            <p class="product-meta">
+                                <i class="bi bi-person"></i> ${product.farmer}
+                            </p>
+                            <p class="product-meta">
+                                <i class="bi bi-geo-alt"></i> ${product.area}, ${product.city}
+                            </p>
+                            <div class="product-tags">
+                                ${product.tags.map(tag => `<span class="product-tag">${tag}</span>`).join('')}
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    Rs. ${product.price}<span>/kg</span>
+                                </div>
+                                <button class="btn btn-add-cart" onclick="addToCart(${product.id})">
+                                    <i class="bi bi-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (filteredProducts.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-search" style="font-size: 4rem; color: #e5e7eb;"></i>
+                        <h4 class="mt-3">No products found</h4>
+                        <p class="text-muted">Try adjusting your filters</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Update Cart Display
+        function updateCart() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartBadge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="bi bi-cart-x"></i>
+                        <h5>Your cart is empty</h5>
+                        <p>Add some fresh products to get started!</p>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                cartBody.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${item.emoji}</div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">Rs. ${item.price}/kg</div>
+                            <div class="cart-item-controls">
+                                <button class="btn-qty" onclick="updateQuantity(${item.id}, -1)">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <span class="cart-item-qty">${item.quantity}</span>
+                                <button class="btn-qty" onclick="updateQuantity(${item.id}, 1)">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                                <button class="btn-remove" onclick="removeFromCart(${item.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                cartFooter.style.display = 'block';
+                cartTotal.textContent = `Rs. ${totalAmount}`;
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'position-fixed bottom-0 end-0 p-3';
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-body d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        ${message}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Checkout
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`🎉 Demo Checkout!\n\nTotal: Rs. ${totalAmount}\n\nThis is a demo version. In the real app, you would be redirected to the payment gateway.\n\nThank you for trying ProFarm!`);
+        });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Filter Event Listeners
+        categoryFilter.addEventListener('change', renderProducts);
+        cityFilter.addEventListener('change', renderProducts);
+        areaFilter.addEventListener('change', renderProducts);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
